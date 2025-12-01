@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy HTML Table to CSV</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; }
+    main { width: 320px; padding: 16px 16px 14px; }
+    h1 { font-size: 16px; margin: 0 0 6px; }
+    p { margin: 0 0 12px; color: #cbd5e1; font-size: 13px; line-height: 1.4; }
+    button { width: 100%; padding: 10px 12px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; color: #0b1224; background: #60a5fa; box-shadow: 0 6px 16px rgba(96, 165, 250, 0.35); transition: transform 0.08s ease; }
+    button:hover { transform: translateY(-1px); }
+    button + button { margin-top: 8px; }
+    .secondary { background: #1e293b; color: #e2e8f0; box-shadow: inset 0 0 0 1px #334155; }
+    .link { display: inline-flex; align-items: center; gap: 6px; color: #93c5fd; font-size: 13px; text-decoration: none; margin-top: 10px; }
+    .status { margin-top: 10px; font-size: 12px; color: #cbd5e1; min-height: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Copy HTML Table to CSV</h1>
+    <p>Right-click or use these buttons after selecting a page with tables. Works offline; no data leaves the page.</p>
+    <button id="copyBtn">Copy last table as CSV</button>
+    <button id="downloadBtn">Download last table</button>
+    <button id="optionsBtn" class="secondary">Open options</button>
+    <a class="link" href="https://github.com/example/copy-html-table-to-csv" target="_blank" rel="noreferrer">GitHub / Help</a>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

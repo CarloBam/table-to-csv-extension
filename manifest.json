@@ -1,0 +1,60 @@
+{
+    "manifest_version":  3,
+    "name":  "Copy HTML Table to CSV",
+    "version":  "1.0.0",
+    "description":  "Right click any HTML table to copy or download it as CSV with one click",
+    "permissions":  [
+                        "activeTab",
+                        "contextMenus",
+                        "scripting",
+                        "storage"
+                    ],
+    "_permission_notes":  {
+                              "activeTab":  "Grant temporary access to the current page only after the user triggers a menu item, command, or popup click",
+                              "contextMenus":  "Add right-click menu items for copy/download actions",
+                              "scripting":  "Inject the content script on demand when actions run",
+                              "storage":  "Persist user options like delimiter, filename pattern, and toast settings"
+                          },
+    "background":  {
+                       "service_worker":  "background.js"
+                   },
+    "options_ui":  {
+                       "page":  "options.html",
+                       "open_in_tab":  true
+                   },
+    "action":  {
+                   "default_popup":  "popup.html",
+                   "default_icon":  {
+                                        "16":  "icons/icon16.png",
+                                        "48":  "icons/icon48.png",
+                                        "128":  "icons/icon128.png"
+                                    }
+               },
+    "commands":  {
+                     "copy-table-csv":  {
+                                            "description":  "Copy the nearest table as CSV",
+                                            "suggested_key":  {
+                                                                  "default":  "Alt+Shift+C",
+                                                                  "mac":  "Alt+Shift+C"
+                                                              }
+                                        },
+                     "download-table-csv":  {
+                                                "description":  "Download the nearest table as CSV",
+                                                "suggested_key":  {
+                                                                      "default":  "Alt+Shift+D",
+                                                                      "mac":  "Alt+Shift+D"
+                                                                  }
+                                            }
+                 },
+    "icons":  {
+                  "16":  "icons/icon16.png",
+                  "48":  "icons/icon48.png",
+                  "128":  "icons/icon128.png",
+                  "512":  "icons/table-csv-512.png"
+              },
+    "_icon_design_notes":  {
+                               "concept":  "Left grid/table, arrow, right CSV document badge to communicate \"table to CSV\".",
+                               "style":  "Flat, two-color palette using primary #2563eb and accent #0b2948 on a light #f5f7fb background to match options UI.",
+                               "assets":  "PNGs at 16, 48, 128, 512 px saved as icons/table-csv-*.png; swap with final designer exports when ready."
+                           }
+}

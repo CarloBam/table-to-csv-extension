@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy HTML Table to CSV - Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <h1>Table to CSV Options</h1>
+    <p>Choose your delimiter, default filename, and whether to include table headers.</p>
+    <form id="settingsForm">
+      <label class="field">
+        <span>CSV delimiter</span>
+        <div class="inline">
+          <select id="delimiter" name="delimiter">
+            <option value="comma">Comma (,)</option>
+            <option value="semicolon">Semicolon (;)</option>
+            <option value="tab">Tab (\\t)</option>
+            <option value="custom">Custom</option>
+          </select>
+          <input type="text" id="customDelimiter" name="customDelimiter" placeholder="," maxlength="4" />
+        </div>
+        <small class="hint">Custom is used only when selected.</small>
+      </label>
+
+      <label class="field">
+        <span>Default filename pattern</span>
+        <input type="text" id="filenamePattern" name="filenamePattern" placeholder="{pageTitle}_{date}" />
+        <small class="hint">Placeholders: {pageTitle}, {date} (YYYY-MM-DD), {time} (HHMMSS). Extension is added automatically.</small>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" id="includeHeaders" name="includeHeaders" />
+        <span>Include header row</span>
+      </label>
+
+      <div class="actions">
+        <button type="submit">Save</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

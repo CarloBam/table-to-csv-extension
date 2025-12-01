@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table CSV Harness</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; margin: 20px; background: #f7fafc; color: #1f2937; }
+    h1 { margin-top: 0; }
+    table { border-collapse: collapse; margin-bottom: 20px; min-width: 320px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+    th { background: #e2e8f0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow: auto; min-height: 120px; }
+    button { padding: 10px 14px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+    button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h1>Table CSV Manual Harness</h1>
+  <p>Select a table and click "Convert to CSV" to preview the output.</p>
+  <div class="grid">
+    <div>
+      <h3>Simple table</h3>
+      <table id="table-simple">
+        <thead>
+          <tr><th>Name</th><th>Role</th><th>Location</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Alice</td><td>Engineer</td><td>NY</td></tr>
+          <tr><td>Bob</td><td>Designer</td><td>SF</td></tr>
+          <tr><td>Carol</td><td>PM</td><td>Remote</td></tr>
+        </tbody>
+      </table>
+      <button data-target="table-simple">Convert to CSV</button>
+    </div>
+    <div>
+      <h3>Table with empty cells</h3>
+      <table id="table-empty">
+        <thead>
+          <tr><th>Product</th><th>Price</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Widget</td><td>9.99</td><td></td></tr>
+          <tr><td>Gadget</td><td></td><td>Ships next week</td></tr>
+          <tr><td></td><td>0.00</td><td>Free sample</td></tr>
+        </tbody>
+      </table>
+      <button data-target="table-empty">Convert to CSV</button>
+    </div>
+    <div>
+      <h3>Rowspan / Colspan</h3>
+      <table id="table-span">
+        <thead>
+          <tr><th>Region</th><th>Q1</th><th>Q2</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="2">NA</td><td>120</td><td>140</td><td rowspan="2">North America totals</td></tr>
+          <tr><td colspan="2">260</td></tr>
+          <tr><td>EU</td><td>80</td><td>90</td><td></td></tr>
+        </tbody>
+      </table>
+      <button data-target="table-span">Convert to CSV</button>
+    </div>
+  </div>
+
+  <h2>CSV Preview</h2>
+  <pre id="csv-output">(click a button above)</pre>
+
+  <script type="module" src="./tableHarness.js"></script>
+</body>
+</html>
